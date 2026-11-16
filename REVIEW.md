@@ -22,7 +22,7 @@ Java 11 target, `build=standard`, a unique package/config group, a permissive pl
 
 ## Manual checks before submitting
 
-- Disabled by default; enable plugin and confirm a RuneForge sidebar action appears once.
+- Plugin enabled after installation; confirm a RuneForge sidebar action appears once. Export consent remains off by default.
 - With export permission off, click RuneForge: explain the setting without opening a browser. Enable permission and acknowledge RuneLite's warning.
 - Logged out: clicking RuneForge should show a login message without exporting.
 - Logged in: export normal gear, empty slots, a two-handed weapon, ornamented/protected variants and unarmed equipment. Check all eleven slots in the new Basic setup.
@@ -49,3 +49,7 @@ See [SUBMISSION.md](SUBMISSION.md) for the proposed public repository, publicati
 Adds a manually triggered RuneForge worn-equipment export. After opting in, clicking the RuneForge sidebar action snapshots eleven equipment IDs on the client thread and opens a fixed HTTPS calculator URL. The IDs are in a URL fragment; no API, inbound server, background synchronization or additional runtime dependency is used. Rate limiting and session invalidation bound queued work. The website validates the fragment, clears it and creates a separate Basic setup.
 
 Include actual manual-test results, the public repository URL and exact commit when ready. Attribute assistance accurately, for example `Generated-by: OpenAI Codex`; do not copy another tool's attribution from the example verbatim. Do not submit until manual results exist.
+
+## Plugin Hub feedback
+
+PR #20806: removed `enabledByDefault = false` from the descriptor as requested by the review bot. Explicitly installed plugins start enabled; the separate external-export permission remains opt-in and defaults off.

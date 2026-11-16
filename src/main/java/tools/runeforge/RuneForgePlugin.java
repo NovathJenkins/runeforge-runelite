@@ -20,7 +20,7 @@ import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.util.LinkBrowser;
 import net.runelite.client.util.ImageUtil;
 
-@PluginDescriptor(name = "RuneForge.tools DPS Calculator", description = "Export worn gear to the RuneForge.tools DPS calculator", tags = {"dps", "calc", "calculator", "equipment", "gear"}, enabledByDefault = false)
+@PluginDescriptor(name = "RuneForge.tools DPS Calculator", description = "Export worn gear to the RuneForge.tools DPS calculator", tags = {"dps", "calc", "calculator", "equipment", "gear"})
 public class RuneForgePlugin extends Plugin
 {
 	// Protocol order, not RuneLite's inventory indexes. Keep in sync with GearLink.

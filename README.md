@@ -6,7 +6,7 @@ One click on the **RuneForge sidebar button** opens your currently worn equipmen
 
 ## Use
 
-1. Enable the plugin, then turn on **Enable worn gear export** in its configuration. The default is off.
+1. Open the plugin configuration and turn on **Enable worn gear export**. The plugin starts enabled after installation, but export permission defaults off.
 2. Log in and equip the gear you want to calculate.
 3. Click the **RuneForge icon** in RuneLite's toolbar. RuneForge opens a new Basic setup; existing setups are preserved.
 

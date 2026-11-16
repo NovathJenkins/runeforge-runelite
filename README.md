@@ -2,39 +2,30 @@
 
 ![RuneForge](icon.png)
 
-One click on the **RuneForge sidebar button** opens your currently worn equipment in RuneForge Basic calc. This is a manual export from RuneLite, not a website-to-client connection. It is not yet submitted to or approved by the Plugin Hub.
+Open your currently worn equipment in the [RuneForge.tools DPS calculator](https://runeforge.tools/) with one click on the RuneForge sidebar icon. Compare gear and calculate damage in your browser.
 
-## Use
+## Get started
 
-1. Open the plugin configuration and turn on **Enable worn gear export**. The plugin starts enabled after installation, but export permission defaults off.
+1. In the plugin configuration, turn on **Enable worn gear export**.
 2. Log in and equip the gear you want to calculate.
-3. Click the **RuneForge icon** in RuneLite's toolbar. RuneForge opens a new Basic setup; existing setups are preserved.
+3. Click the **RuneForge icon** in RuneLite's sidebar. Your browser opens a new Basic calc setup; existing setups are preserved.
 
-The website copies target and levels from its active Basic setup. Verify these settings. Loaded blowpipe darts, quiver contents, charged-weapon settings, spellbooks, prayers and boosted skills are not exported. This version exports only the eleven visible worn-slot item IDs. Empty slots remain empty. Unknown items fail the import rather than silently substituting gear.
+## What is imported?
 
-## Efficiency and privacy
+The plugin exports the items in your eleven worn equipment slots, including empty slots. RuneForge copies the target and levels from your active Basic setup, so check those before comparing damage.
 
-- No API requests, HTTP server, WebSocket server, telemetry, timers, tick/frame listeners, scene scans, player tracking or disk writes.
-- No third-party runtime libraries. Only RuneLite's provided API/UI classes and the JDK.
-- One login-state check and one worn-item-container lookup per accepted click, followed by eleven slot reads. The item snapshot is collected on the client thread; browser opening is dispatched through RuneLite's `LinkBrowser` off that thread.
-- At most one export is queued; repeat clicks within two seconds are ignored. Disabling the plugin invalidates queued work and removes its toolbar action. Disabling export consent before dispatch prevents a pending export from opening.
-- The destination is fixed to `https://runeforge.tools/`. There is no configurable endpoint or remotely provided command.
-- IDs are carried in a bounded URL fragment, not a query string. Browsers do not send fragments in the page request. The website reads and clears the fragment, validates every slot, and saves a new setup locally. Opening the website still sends your IP address and normal browser request metadata to its host. Browser history/sync, extensions and RuneLite's own debug/failure logging can retain the URL; do not treat the fragment as encrypted or secret.
-- No names, credentials, account identifiers, chat, locations, bank contents, other-player information or game input are read.
+Loaded blowpipe darts, quiver contents, charged-weapon settings, spellbooks, prayers and boosted skills are not exported. Set these in the calculator as needed. If an item is not supported, RuneForge reports an import error instead of substituting different gear.
 
-## Build and local test
+## Troubleshooting
 
-Use JDK 17 to run Gradle 8.10; compiled plugin bytecode targets **Java 11**. RuneLite is pinned to **1.13.6**, the Plugin Hub version checked on 2026-11-15. The standard Hub build uses its own current client version.
+- **Nothing opens:** check that Enable worn gear export is on and that you are logged in.
+- **Repeated clicks do nothing:** wait two seconds before trying again; rapid clicks are ignored to avoid opening duplicate browser tabs.
+- **Damage looks unexpected:** check the target, levels, prayers, boosts and weapon settings in Basic calc.
 
-```sh
-./gradlew test --no-daemon
-./gradlew run
-```
+## Privacy
 
-On Windows use `gradlew.bat`. The Gradle wrapper and SHA-256-pinned distribution come from RuneLite's official example plugin. Runtime code is independently written and BSD-2-Clause licensed. RuneForge's calculator remains under its existing GPL license.
+Export happens only when you click the sidebar icon. The plugin does not synchronize in the background or read your bank, account credentials, character name, chat or location.
 
-The owner has confirmed the branded sidebar export works in-game. Additional manual edge checks are recorded separately in REVIEW.md. Only you should operate the game client. A successful compile or unit test does not establish that an in-game export works. Follow RuneLite's [Jagex account development-client instructions](https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts) if needed. Use the manual checks in [REVIEW.md](REVIEW.md) before submission.
+The destination is always **https://runeforge.tools/**. Equipment item IDs travel in the URL fragment, which the website reads and clears. They are not included in the initial page request. The website saves the imported setup locally in your browser.
 
-## Submission status
-
-This directory is a standalone plugin project staged inside RuneForge's private repository. Publish **only this directory** to a new public plugin repository after manual testing and owner approval; do not make the private calculator repository public. Follow [Plugin Hub submission instructions](https://github.com/runelite/plugin-hub). No submission or approval is implied by this source or its version.
+Opening the website sends normal browser request information, including your IP address, to its host. Browser history, sync, extensions or RuneLite debug logs may retain the export URL.

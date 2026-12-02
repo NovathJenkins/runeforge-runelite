@@ -17,4 +17,4 @@ For Jagex accounts, follow RuneLite's [development-client instructions](https://
 
 Keep exports user-initiated and the destination fixed. Read equipment on the client thread and open the browser off that thread. Preserve click throttling and cancellation of queued work when the plugin or export setting is disabled.
 
-Avoid background polling, tick/frame listeners, scene scans, inbound servers, direct API requests and additional runtime dependencies. Export only worn-slot item IDs, never account identifiers or bank contents.
+Avoid background polling, tick/frame listeners, scene scans, inbound servers, direct API requests and additional runtime dependencies. Export only worn-slot item IDs, enabled combat-setting categories and an optional public game target; never account identifiers or bank contents. Target choices and pixel icons are bundled locally. See [PROTOCOL.md](PROTOCOL.md) for versioned fields and API references.

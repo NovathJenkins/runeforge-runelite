@@ -11,6 +11,7 @@ import net.runelite.api.GameState;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.plugins.Plugin;
@@ -36,6 +37,7 @@ public class RuneForgePlugin extends Plugin
 	@Inject private ClientToolbar toolbar;
 	@Inject private RuneForgeConfig config;
 	private NavigationButton button;
+	private RuneForgePanel panel;
 	private volatile Object session;
 	private final AtomicBoolean pending = new AtomicBoolean();
 	// Accessed only by Swing's event thread; prevents accidental rapid browser launches.
@@ -51,8 +53,9 @@ public class RuneForgePlugin extends Plugin
 	protected void startUp()
 	{
 		session = new Object();
-		button = NavigationButton.builder().tooltip("RuneForge: export worn gear")
-			.icon(ImageUtil.resizeImage(ImageUtil.loadImageResource(RuneForgePlugin.class, "runeforge.png"), 24, 24)).priority(10).onClick(this::exportGear).build();
+		panel = new RuneForgePanel(this::exportGear);
+		button = NavigationButton.builder().tooltip("RuneForge: export setup")
+			.icon(ImageUtil.resizeImage(ImageUtil.loadImageResource(RuneForgePlugin.class, "runeforge.png"), 24, 24)).priority(10).panel(panel).build();
 		toolbar.addNavigation(button);
 	}
 
@@ -65,6 +68,7 @@ public class RuneForgePlugin extends Plugin
 			toolbar.removeNavigation(button);
 			button = null;
 		}
+		panel = null;
 	}
 
 	private void exportGear()
@@ -76,6 +80,7 @@ public class RuneForgePlugin extends Plugin
 			return;
 		}
 		lastClick = now;
+		String targetFragment = panel == null ? "" : panel.targetFragment();
 		if (!config.allowExports())
 		{
 			finish(current, null, "Enable worn gear export in RuneForge's plugin settings first. Opens runeforge.tools only when you click this button.");
@@ -104,11 +109,35 @@ public class RuneForgePlugin extends Plugin
 				Item item = worn.getItem(SLOTS[i].getSlotIdx());
 				ids[i] = item == null || item.getId() < 0 ? 0 : item.getId();
 			}
-			finish(current, ids, null);
+			try
+			{
+				int options = optionMask();
+				String link = GearLink.encode(ids,
+					(options & 1) != 0 ? CombatExport.stats(client) : null,
+					(options & 2) != 0 ? CombatExport.prayers(client) : null,
+					(options & 4) != 0 ? CombatExport.style(client) : null,
+					(options & 8) != 0 ? client.getVarbitValue(VarbitID.SPELLBOOK) : null, targetFragment);
+				finish(current, link, null, options);
+			}
+			catch (RuntimeException exception)
+			{
+				finish(current, null, "Combat settings are not available yet. Try exporting again once the game has loaded.");
+			}
 		});
 	}
 
-	private void finish(Object current, int[] ids, String message)
+	private int optionMask()
+	{
+		return (config.exportStats() ? 1 : 0) | (config.exportPrayers() ? 2 : 0)
+			| (config.exportAttackStyle() ? 4 : 0) | (config.exportSpellbook() ? 8 : 0);
+	}
+
+	private void finish(Object current, String link, String message)
+	{
+		finish(current, link, message, -1);
+	}
+
+	private void finish(Object current, String link, String message, int options)
 	{
 		SwingUtilities.invokeLater(() -> {
 			try
@@ -121,9 +150,9 @@ public class RuneForgePlugin extends Plugin
 				{
 					JOptionPane.showMessageDialog(null, message, "RuneForge", JOptionPane.INFORMATION_MESSAGE);
 				}
-				else if (ids != null && config.allowExports())
+				else if (link != null && config.allowExports() && options == optionMask())
 				{
-					LinkBrowser.browse(GearLink.encode(ids));
+					LinkBrowser.browse(link);
 				}
 			}
 			finally

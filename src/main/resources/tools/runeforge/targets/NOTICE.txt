@@ -1,0 +1,5 @@
+RuneScape artwork and trademarks belong to their respective owners, including
+Jagex Limited. These boss icons are bundled copies of RuneForge's existing
+cdn/hiscore-icons assets and are not covered by the plugin's BSD code license.
+The monster catalog derives from RuneForge's bundled OSRS Wiki target data.
+See ASSETS.md in the plugin source for provenance and generation details.

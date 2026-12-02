@@ -2,19 +2,26 @@
 
 ![RuneForge](icon.png)
 
-Open your currently worn equipment in the [RuneForge.tools DPS calculator](https://runeforge.tools/) with one click on the RuneForge sidebar icon. Compare gear and calculate damage in your browser.
+Open your currently worn equipment and combat settings in the [RuneForge.tools DPS calculator](https://runeforge.tools/). Compare gear and calculate damage in your browser. Plugin version: **1.1**.
 
 ## Get started
 
 1. In the plugin configuration, turn on **Enable worn gear export**.
 2. Log in and equip the gear you want to calculate.
-3. Click the **RuneForge icon** in RuneLite's sidebar. Your browser opens a new Basic calc setup; existing setups are preserved.
+3. Open the **RuneForge icon** in RuneLite's sidebar. Optionally choose a target from the searchable list, then click **Open in RuneForge**. Your browser opens a new Basic calc setup; existing equipment setups are preserved.
 
 ## What is imported?
 
-The plugin exports the items in your eleven worn equipment slots, including empty slots. RuneForge copies the target and levels from your active Basic setup, so check those before comparing damage.
+The plugin exports all eleven worn equipment slots, including empty slots. Four optional settings are **on by default** and can be disabled independently in RuneLite's plugin configuration:
 
-Loaded blowpipe darts, quiver contents, charged-weapon settings, spellbooks, prayers and boosted skills are not exported. Set these in the calculator as needed. If an item is not supported, RuneForge reports an import error instead of substituting different gear.
+- **Export stats:** base combat, Mining, Herblore and Farming levels. Boosted levels are excluded so calculator potions are applied once.
+- **Export prayers:** available combat prayers, filtered by permanent unlocks and base levels. RuneForge chooses the best available prayer for each style, including Piety when Zeal is unavailable. This exports availability, not prayers active during a flick.
+- **Export attack style:** the selected weapon style, including Accurate/Aggressive, the attack type, Rapid/Longrange, and staff autocast stance when available.
+- **Export spellbook:** Standard, Ancient, Lunar or Arceuus. The selected spell itself is not exported; check the calculator's spell after importing.
+
+**Use last website target** leaves your active Basic target unchanged. An explicit target becomes the shared Basic comparison target. Categories switched off retain your active setup's values, where compatible with the newly worn weapon. Imported combat choices stay on the new card instead of changing existing cards' modifiers.
+
+Loaded blowpipe darts, quiver contents, charged-weapon settings and active potion boosts are not exported. Set these in the calculator as needed. Unsupported gear or malformed export data produces an error without replacing saved setups. Temporary minigame or seasonal prayer unlocks are not inferred.
 
 ## Troubleshooting
 
@@ -24,8 +31,8 @@ Loaded blowpipe darts, quiver contents, charged-weapon settings, spellbooks, pra
 
 ## Privacy
 
-Export happens only when you click the sidebar icon. The plugin does not synchronize in the background or read your bank, account credentials, character name, chat or location.
+Export happens only when you click **Open in RuneForge**. Opening the sidebar panel or changing its target does not export anything. The plugin does not synchronize in the background or read your bank, account credentials, character name, chat or location.
 
-The destination is always **https://runeforge.tools/**. Equipment item IDs travel in the URL fragment, which the website reads and clears. They are not included in the initial page request. The website saves the imported setup locally in your browser.
+The destination is always **https://runeforge.tools/**. Equipment IDs, enabled combat settings and an optional target travel in the URL fragment, which the website reads and clears. They are not included in the initial page request. The website saves the imported setup locally in your browser. Target names identify game monsters, never your character.
 
 Opening the website sends normal browser request information, including your IP address, to its host. Browser history, sync, extensions or RuneLite debug logs may retain the export URL.

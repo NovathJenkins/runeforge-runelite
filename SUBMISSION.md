@@ -1,33 +1,43 @@
 # Plugin Hub submission package
 
-Status: prepared locally; not published, submitted or approved.
+Status: the initial submission was accepted on 2026-11-16. This directory contains plugin 1.1; the [current Plugin Hub marker](https://github.com/runelite/plugin-hub/blob/master/plugins/runeforge) determines which public commit is distributed.
+
+Public source: https://github.com/NovathJenkins/runeforge-runelite
+
+Historical initial submitted commit: `313449d6e67648fad182a5e9b0014bba7768b54e` (plugin-only history).
+
+Initial Plugin Hub PR (merged): https://github.com/runelite/plugin-hub/pull/20806
+
+Historical initial fork branch: `NovathJenkins/plugin-hub:codex/add-runeforge`. Only `plugins/runeforge` changed.
 
 ## Public repository
 
-Proposed name: `NovathJenkins/runeforge-runelite`.
+Public repository: `NovathJenkins/runeforge-runelite`.
 Plugin listing name: **RuneForge.tools DPS Calculator**. Search tags: `dps,calc,calculator,equipment,gear`.
 Description: `Manually export worn equipment from RuneLite to the RuneForge.tools DPS calculator.`
 
 Publish only this standalone directory, with its own new Git history. Do not publish the parent RuneForge repository or its history. Include the tracked source, resources, documentation, BSD-2-Clause license, Gradle configuration and wrapper. Exclude build output, Gradle caches, IDE files, game profiles, logs and user data. The existing `.gitignore` covers development output.
 
-The root `icon.png` is a 48-by-48 PNG for the Hub listing. The bundled sidebar icon is the RuneForge logo. The plugin is version 0.1.0 and remains a development preview until review.
+The root `icon.png` is a 48-by-48 PNG for the Hub listing. The bundled sidebar icon is the RuneForge logo. Local source is now version **1.1**; the historical submission commit recorded above predates its optional combat settings and target picker. Version updates require a new Hub pull request pointing to a verified public commit.
 
 ## Marker
 
-After publishing and verifying the public commit, create `plugins/runeforge` on a feature branch of a fork of `runelite/plugin-hub`:
+After publishing and verifying the public commit, update `plugins/runeforge` on a new feature branch of a fork of `runelite/plugin-hub`, based on its current `upstream/master`. The following is the historical initial marker; replace its commit with the verified version 1.1 public commit:
 
 ```properties
 repository=https://github.com/NovathJenkins/runeforge-runelite.git
-commit=<full 40-character public plugin commit SHA>
+commit=313449d6e67648fad182a5e9b0014bba7768b54e
 ```
 
-The placeholder is intentional: do not use the parent private repository commit, a branch name, or a shortened hash. Verify the public repository is readable without authentication and the marker matches its exact source. Recheck the Hub's `runelite.version` and build before submission.
+The marker uses the public plugin commit, not the parent private repository commit. Verify the public repository is readable without authentication and the marker matches its exact source. Recheck the Hub's `runelite.version` and build before submission.
 
 ## Pull-request title
 
-Add RuneForge.tools DPS Calculator
+Update RuneForge.tools DPS Calculator to 1.1
 
-## Pull-request body
+## Submitted 0.1 pull-request body (historical)
+
+The text below records the original submission. Version 1.1 behavior is documented in README.md and PROTOCOL.md; publishing it requires a new verified plugin commit and an explicit submission update.
 
 RuneForge adds an opt-in sidebar action that opens the user's currently worn equipment in the RuneForge Basic calculator. It targets a separate calculator destination, with no dependency on WikiSync or changes to the existing Wiki export.
 
@@ -43,8 +53,12 @@ Generated-by: OpenAI Codex
 
 - Consent off, logged out, rapid clicks and disable/re-enable: owner confirmed passed. Additional representative empty/two-handed/protected equipment checks remain documented in REVIEW.md.
 - Confirm the public source contains only the intended plugin files and the license/icon are present.
-- Replace the marker placeholder with the public commit and verify it.
-- Submit one pull request; address review feedback in that same pull request by updating its pinned commit.
+- Replace the historical marker commit with the new public commit and verify it.
+- Submit one new pull request for each version update; address feedback in that update's pull request by changing its pinned commit. The initial PR #20806 is already merged.
 - Do not describe the plugin as Hub-approved until it has been accepted.
 
 References: [submission instructions](https://github.com/runelite/plugin-hub), [review policy](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review).
+
+## Review follow-up — 2026-11-16
+
+Addressed the request for an end-user README: removed submission/approval wording, simplified usage and privacy information, and moved development instructions into CONTRIBUTING.md. Updated the existing PR marker to the public commit above. Runtime behavior is unchanged; the reviewer clarified that the export warning is optional.

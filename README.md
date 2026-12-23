@@ -2,7 +2,17 @@
 
 ![RuneForge](icon.png)
 
-Open your currently worn equipment and combat settings in the [RuneForge.tools DPS calculator](https://runeforge.tools/). Compare gear and calculate damage in your browser. Plugin version: **1.1**.
+Open your worn equipment and combat settings in the [RuneForge.tools DPS calculator](https://runeforge.tools/). Compare gear and calculate damage in your browser.
+
+## From RuneLite to RuneForge
+
+| 1. Find a target | 2. Open the calculator |
+| :---: | :---: |
+| <img src="docs/images/target-search.png" width="266" alt="RuneLite target search with Vorkath highlighted among matching bosses"> | <img src="docs/images/vorkath.png" width="290" alt="RuneForge sidebar with Vorkath selected above the Open in RuneForge button"> |
+
+These previews show **version 1.1**. Select **Vorkath** to compare setups against that boss, or leave **Use last website target** selected to keep the target already open in your browser.
+
+The [Plugin Hub update for 1.1](https://github.com/runelite/plugin-hub/pull/21727) is under review. If the target picker is missing in your installed version, choose the boss in your browser.
 
 ## Get started
 
